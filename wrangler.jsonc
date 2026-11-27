@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Static-assets-only Worker: no script, Cloudflare serves the files in ./dist.
+  // The build puts the app in dist/demo/, so it answers at polymock.dev/demo/.
+  "name": "polymock-demo",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // /demo → /demo/ and /demo/ → index.html
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  // Only these paths go to this Worker; the rest of polymock.dev is untouched.
+  "routes": [
+    { "pattern": "polymock.dev/demo", "zone_name": "polymock.dev" },
+    { "pattern": "polymock.dev/demo/*", "zone_name": "polymock.dev" }
+  ],
+  // Don't also publish on a *.workers.dev URL.
+  "workers_dev": false
+}
