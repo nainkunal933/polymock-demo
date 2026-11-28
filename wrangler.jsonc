@@ -10,10 +10,11 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
   },
-  // Only these paths go to this Worker; the rest of polymock.dev is untouched.
+  // Custom Domain: the Worker serves all of polymock.dev (Cloudflare manages the
+  // DNS record and certificate). The "/" → /demo/ redirect is a Redirect Rule on
+  // the polymock.dev zone in the dashboard, not part of this Worker.
   "routes": [
-    { "pattern": "polymock.dev/demo", "zone_name": "polymock.dev" },
-    { "pattern": "polymock.dev/demo/*", "zone_name": "polymock.dev" }
+    { "pattern": "polymock.dev", "custom_domain": true }
   ],
   // Don't also publish on a *.workers.dev URL.
   "workers_dev": false
